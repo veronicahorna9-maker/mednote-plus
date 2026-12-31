@@ -23,8 +23,8 @@ import {
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Inicio', icon: LayoutDashboard, group: 'Estudio' },
   { id: 'planner', label: 'Temario', icon: CalendarCheck2, group: 'Estudio' },
-  { id: 'schedule', label: 'Horario Semanal', icon: CalendarDays,
-  TrendingUp, group: 'Estudio' },
+  { id: 'schedule', label: 'Horario Semanal', icon: CalendarDays, group: 'Estudio' },
+  { id: 'simulacros', label: 'Simulacros', icon: TrendingUp, group: 'Estudio' },
   { id: 'pdf', label: 'Biblioteca PDF', icon: BookOpen, group: 'Estudio' },
   { id: 'notes', label: 'Notas rápidas', icon: StickyNote, group: 'Estudio' },
   { id: 'mednote', label: 'Clínica MedNote', icon: Stethoscope, group: 'Hospital' },
@@ -210,7 +210,7 @@ export default function Layout({ children }) {
 
       {/* Mobile Bottom Nav */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-plum/95 backdrop-blur-xl border-t border-purple-200/70 dark:border-purple-500/20 px-1 py-1.5 grid grid-cols-6 gap-0.5">
-        {NAV_ITEMS.filter((i) => !['pdf', 'settings'].includes(i.id)).map((item) => {
+        {NAV_ITEMS.filter((i) => !['pdf', 'settings', 'simulacros'].includes(i.id)).map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
           return (

@@ -20,7 +20,7 @@ export default function SettingsView() {
   const [bankName, setBankName] = useState(state.settings?.bankName || 'BanqueApp');
   const [bankUrl, setBankUrl] = useState(state.settings?.bankUrl || '');
   const [pin, setPin] = useState(state.settings?.medNotePin || '');
-  const [geminiModel, setGeminiModel] = useState(state.settings?.geminiModel || 'gemini-2.5-flash');
+  const [geminiModel, setGeminiModel] = useState(state.settings?.geminiModel || 'gemini-3.5-flash');
   const [confirmReset, setConfirmReset] = useState(false);
 
   const savePrefs = (e) => {
@@ -140,13 +140,13 @@ export default function SettingsView() {
         <p className="text-xs text-slate-600 dark:text-slate-400">
           Usa tu propia clave gratuita de Google AI Studio para el análisis clínico de MedNote sin gastar cuota compartida.
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="password"
             value={apiInput}
             onChange={(e) => setApiInput(e.target.value)}
-            placeholder="AIzaSy..."
-            className="input-field flex-1 text-xs"
+            placeholder="Pega tu API Key (AIzaSy...)"
+            className="flex-1 min-w-0 rounded-xl bg-purple-50/70 dark:bg-obsidian/80 border border-purple-200 dark:border-purple-500/25 px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lilac/60"
           />
           <select
             value={geminiModel}
@@ -154,16 +154,19 @@ export default function SettingsView() {
               const m = e.target.value;
               setGeminiModel(m);
               updateState((prev) => ({ ...prev, settings: { ...prev.settings, geminiModel: m } }));
+              showToast(`Modelo cambiado a ${m}`);
             }}
-            className="input-field w-44 text-xs"
+            className="sm:w-60 shrink-0 rounded-xl bg-purple-50/70 dark:bg-obsidian/80 border border-purple-200 dark:border-purple-500/25 px-3 py-2.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-lilac/60"
           >
-            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Gratis)</option>
-            <option value="gemini-2.0-flash">Gemini 2.0 Flash (Gratis)</option>
-            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Cuota limitada)</option>
+            <option value="gemini-3.5-flash">Gemini 3.5 Flash (Recomendado)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Rápido)</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (Avanzado)</option>
+            <option value="gemini-helium">Gemini Helium (Nuevo)</option>
+            <option value="gemini-4-neon">Gemini 4 Neon (Pro / Pago)</option>
           </select>
           <button
             onClick={() => saveGeminiKey(apiInput)}
-            className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold"
+            className="px-4 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold shrink-0"
           >
             Guardar
           </button>

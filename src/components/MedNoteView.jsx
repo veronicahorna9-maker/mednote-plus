@@ -297,7 +297,7 @@ EPICRISIS / ALTA:
     }
     setAiLoading(true);
     try {
-      const model = state.settings?.geminiModel || 'gemini-2.5-flash';
+      const model = state.settings?.geminiModel || 'gemini-3.5-flash';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
       const res = await fetch(url, {
         method: 'POST',
@@ -339,7 +339,7 @@ EPICRISIS / ALTA:
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
-      const model = state.settings?.geminiModel || 'gemini-2.5-flash';
+      const model = state.settings?.geminiModel || 'gemini-3.5-flash';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
       const res = await fetch(url, {
         method: 'POST',
