@@ -4,13 +4,13 @@
 
 @layer utilities {
   .gradient-title {
-    @apply bg-gradient-to-r from-fuchsia-400 via-lilac to-sky-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-purple-700 via-fuchsia-600 to-sky-600 dark:from-fuchsia-400 dark:via-lilac dark:to-sky-400 bg-clip-text text-transparent;
   }
   .card-surface {
     @apply bg-white dark:bg-plum border border-purple-200/70 dark:border-purple-500/20 rounded-2xl shadow-sm;
   }
   .input-field {
-    @apply w-full rounded-xl bg-purple-50/70 dark:bg-obsidian/80 border border-purple-200 dark:border-purple-500/25 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lilac/60;
+    @apply w-full rounded-xl bg-purple-50/70 dark:bg-obsidian/80 border border-purple-200 dark:border-purple-500/25 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lilac/60;
   }
 }
 

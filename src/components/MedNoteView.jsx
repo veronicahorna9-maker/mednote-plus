@@ -56,7 +56,7 @@ export default function MedNoteView() {
       <div className="max-w-sm mx-auto mt-12 card-surface p-6 text-center space-y-4">
         <Lock className="w-8 h-8 text-lilac mx-auto" />
         <h2 className="font-bold text-lg gradient-title">Modo Guardia Protegido</h2>
-        <p className="text-xs text-slate-400">Ingresa tu PIN de 4 dígitos para ver tus notas clínicas.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Ingresa tu PIN de 4 dígitos para ver tus notas clínicas.</p>
         <form onSubmit={checkPin} className="space-y-3">
           <input
             type="password"
@@ -234,7 +234,7 @@ export default function MedNoteView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold gradient-title">Clínica MedNote</h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Historias clínicas, evoluciones SOAP, pendientes de turno y plantillas editables por rotación.
           </p>
         </div>
@@ -258,7 +258,7 @@ export default function MedNoteView() {
         {/* Lista de pacientes */}
         <div className="lg:col-span-4 space-y-2.5">
           {state.patients.length === 0 ? (
-            <div className="card-surface p-6 text-center text-xs text-slate-400">
+            <div className="card-surface p-6 text-center text-xs text-slate-500 dark:text-slate-400">
               Sin pacientes activos. Crea uno con iniciales y cama.
             </div>
           ) : (
@@ -275,21 +275,21 @@ export default function MedNoteView() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm">{tpl?.emoji || '🩺'} {p.initials} <span className="text-xs font-normal text-slate-400">({p.age})</span></span>
+                    <span className="font-bold text-sm">{tpl?.emoji || '🩺'} {p.initials} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({p.age})</span></span>
                     <button
                       onClick={(e) => { e.stopPropagation(); deletePatient(p.id); }}
-                      className="text-slate-400 hover:text-rose-400"
+                      className="text-slate-500 dark:text-slate-400 hover:text-rose-400"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">{p.bed}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{p.bed}</div>
                   <div className="flex items-center justify-between mt-2">
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/15 text-lilac font-semibold">
                       {tpl?.name || 'General'}
                     </span>
                     {pending > 0 && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-semibold">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 font-semibold">
                         {pending} pendiente{pending > 1 ? 's' : ''}
                       </span>
                     )}
@@ -303,7 +303,7 @@ export default function MedNoteView() {
         {/* Editor Clínico */}
         <div className="lg:col-span-8">
           {!patient ? (
-            <div className="card-surface p-10 text-center text-sm text-slate-400">
+            <div className="card-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
               Selecciona o crea un paciente para abrir su Historia Clínica y SOAP.
             </div>
           ) : (
@@ -352,7 +352,7 @@ export default function MedNoteView() {
                     <div key={sec.id} className="space-y-1">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-semibold text-purple-700 dark:text-lilac">{sec.label}</label>
-                        <button onClick={() => dictateToField(sec.id, false)} className="text-[11px] text-sky-400 flex items-center gap-1">
+                        <button onClick={() => dictateToField(sec.id, false)} className="text-[11px] text-sky-700 dark:text-sky-400 flex items-center gap-1">
                           <Mic className="w-3 h-3" /> Dictar
                         </button>
                       </div>
@@ -380,8 +380,8 @@ export default function MedNoteView() {
                   ].map((item) => (
                     <div key={item.id} className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-fuchsia-400">{item.label}</label>
-                        <button onClick={() => dictateToField(item.id, true)} className="text-[11px] text-sky-400 flex items-center gap-1">
+                        <label className="text-xs font-bold text-fuchsia-700 dark:text-fuchsia-400">{item.label}</label>
+                        <button onClick={() => dictateToField(item.id, true)} className="text-[11px] text-sky-700 dark:text-sky-400 flex items-center gap-1">
                           <Mic className="w-3 h-3" /> Dictar
                         </button>
                       </div>
@@ -401,7 +401,7 @@ export default function MedNoteView() {
               {subTab === 'bh' && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
                   <div>
-                    <label className="text-xs text-slate-400 block mb-1">Ingresos totales (mL)</label>
+                    <label className="text-xs text-slate-500 dark:text-slate-400 block mb-1">Ingresos totales (mL)</label>
                     <input
                       type="number"
                       value={patient.bh?.ingresos || 0}
@@ -410,7 +410,7 @@ export default function MedNoteView() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-400 block mb-1">Egresos totales (mL)</label>
+                    <label className="text-xs text-slate-500 dark:text-slate-400 block mb-1">Egresos totales (mL)</label>
                     <input
                       type="number"
                       value={patient.bh?.egresos || 0}
@@ -418,7 +418,7 @@ export default function MedNoteView() {
                       className="input-field"
                     />
                   </div>
-                  <div className={`p-3 rounded-xl border text-center font-bold ${bhNet >= 0 ? 'bg-sky-500/15 border-sky-400/40 text-sky-400' : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-400'}`}>
+                  <div className={`p-3 rounded-xl border text-center font-bold ${bhNet >= 0 ? 'bg-sky-500/15 border-sky-400/40 text-sky-700 dark:text-sky-400' : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-400'}`}>
                     <div className="text-[11px] font-normal">Balance Neto</div>
                     <div className="text-xl">{bhNet >= 0 ? '+' : ''}{bhNet} mL</div>
                   </div>
@@ -450,12 +450,12 @@ export default function MedNoteView() {
                           }
                           className="flex items-center gap-2 text-xs text-left"
                         >
-                          {tk.done ? <CheckSquare className="w-4 h-4 text-emerald-400" /> : <Square className="w-4 h-4 text-slate-400" />}
-                          <span className={tk.done ? 'line-through text-slate-400' : ''}>{tk.text}</span>
+                          {tk.done ? <CheckSquare className="w-4 h-4 text-emerald-400" /> : <Square className="w-4 h-4 text-slate-500 dark:text-slate-400" />}
+                          <span className={tk.done ? 'line-through text-slate-500 dark:text-slate-400' : ''}>{tk.text}</span>
                         </button>
                         <button
                           onClick={() => updatePatient((p) => ({ ...p, tasks: p.tasks.filter((x) => x.id !== tk.id) }))}
-                          className="text-slate-400 hover:text-rose-400"
+                          className="text-slate-500 dark:text-slate-400 hover:text-rose-400"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -482,9 +482,9 @@ export default function MedNoteView() {
           <form onSubmit={createPatient} className="card-surface max-w-md w-full p-5 space-y-3.5">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base gradient-title">Nuevo paciente (Modo Guardia)</h3>
-              <button type="button" onClick={() => setNewPatOpen(false)} className="text-xs text-slate-400">✕</button>
+              <button type="button" onClick={() => setNewPatOpen(false)} className="text-xs text-slate-500 dark:text-slate-400">✕</button>
             </div>
-            <p className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2">
+            <p className="text-[11px] text-amber-800 dark:text-amber-400 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2">
               Por privacidad clínica, registra solo iniciales y cama (sin nombre completo ni DNI).
             </p>
             <input value={initials} onChange={(e) => setInitials(e.target.value)} placeholder="Iniciales (ej. M. R. T.)" className="input-field" required />
@@ -510,14 +510,14 @@ export default function MedNoteView() {
           <form onSubmit={createTemplate} className="card-surface max-w-md w-full p-5 space-y-3.5">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base gradient-title">Crear plantilla de HC para nueva rotación</h3>
-              <button type="button" onClick={() => setTplModalOpen(false)} className="text-xs text-slate-400">✕</button>
+              <button type="button" onClick={() => setTplModalOpen(false)} className="text-xs text-slate-500 dark:text-slate-400">✕</button>
             </div>
             <div className="flex gap-2">
               <input value={tplEmoji} onChange={(e) => setTplEmoji(e.target.value)} className="w-14 text-center input-field" />
               <input value={tplName} onChange={(e) => setTplName(e.target.value)} placeholder="Nombre (ej. Psiquiatría, Traumatología)" className="flex-1 input-field" required />
             </div>
             <div>
-              <label className="text-xs text-slate-400 block mb-1">Clonar secciones base de:</label>
+              <label className="text-xs text-slate-500 dark:text-slate-400 block mb-1">Clonar secciones base de:</label>
               <select value={tplBaseId} onChange={(e) => setTplBaseId(e.target.value)} className="input-field">
                 {state.hcTemplates.map((t) => (
                   <option key={t.id} value={t.id}>{t.emoji} {t.name}</option>

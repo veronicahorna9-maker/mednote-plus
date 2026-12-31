@@ -4,6 +4,7 @@ import AuthScreen from './components/AuthScreen';
 import Layout from './components/Layout';
 import DashboardView from './components/DashboardView';
 import PlannerView from './components/PlannerView';
+import ScheduleView from './components/ScheduleView';
 import PdfPreviewView from './components/PdfPreviewView';
 import QuickNotesView from './components/QuickNotesView';
 import MedNoteView from './components/MedNoteView';
@@ -31,6 +32,7 @@ function MainRouter() {
     <Layout>
       {activeTab === 'dashboard' && <DashboardView />}
       {activeTab === 'planner' && <PlannerView />}
+      {activeTab === 'schedule' && <ScheduleView />}
       {activeTab === 'pdf' && <PdfPreviewView />}
       {activeTab === 'notes' && <QuickNotesView />}
       {activeTab === 'mednote' && <MedNoteView />}

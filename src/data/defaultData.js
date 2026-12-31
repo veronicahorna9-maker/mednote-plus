@@ -1,10 +1,10 @@
 export const SCHEDULE_COLORS = [
-  { id: 'coral', label: 'Coral', pill: 'bg-rose-500/20 text-rose-300 border-rose-500/35 light-pill', dot: 'bg-rose-400' },
-  { id: 'mint', label: 'Menta', pill: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35', dot: 'bg-emerald-400' },
-  { id: 'cyan', label: 'Cian', pill: 'bg-sky-500/20 text-sky-300 border-sky-500/35', dot: 'bg-sky-400' },
-  { id: 'amber', label: 'Ámbar', pill: 'bg-amber-500/20 text-amber-300 border-amber-500/35', dot: 'bg-amber-400' },
-  { id: 'lilac', label: 'Lila', pill: 'bg-purple-500/25 text-purple-300 border-purple-400/40', dot: 'bg-purple-400' },
-  { id: 'pink', label: 'Fucsia', pill: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/35', dot: 'bg-fuchsia-400' }
+  { id: 'coral', label: 'Coral', pill: 'bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/35', dot: 'bg-rose-400' },
+  { id: 'mint', label: 'Menta', pill: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/35', dot: 'bg-emerald-400' },
+  { id: 'cyan', label: 'Cian', pill: 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/35', dot: 'bg-sky-400' },
+  { id: 'amber', label: 'Ámbar', pill: 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/35', dot: 'bg-amber-400' },
+  { id: 'lilac', label: 'Lila', pill: 'bg-purple-100 text-purple-800 border-purple-300 dark:bg-purple-500/25 dark:text-purple-300 dark:border-purple-400/40', dot: 'bg-purple-400' },
+  { id: 'pink', label: 'Fucsia', pill: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300 dark:bg-fuchsia-500/20 dark:text-fuchsia-300 dark:border-fuchsia-500/35', dot: 'bg-fuchsia-400' }
 ];
 
 export const STAGE_PRESETS = [
@@ -393,6 +393,15 @@ export const POCKET_SCORES = [
   }
 ];
 
+export const DAYS_OF_WEEK = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+export const DEFAULT_CHECKLIST_STEPS = [
+  'Video + Diapos',
+  'Resumen verificado',
+  'Banqueo',
+  'Cierre de errores'
+];
+
 export function createDemoState() {
   const today = new Date().toISOString().slice(0, 10);
   const nextMonth = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
@@ -402,57 +411,79 @@ export function createDemoState() {
       bankUrl: 'https://banqueapp.qxmedic-aulavirtual.com',
       medNotePin: ''
     },
+    weeklyGoalHours: 15,
+    heavyWeekMode: false,
+    heavyWeekFactor: 0.6,
+    pomodoroLogs: [
+      { id: 'pl1', date: today, specialty: 'Cardiología', activity: 'Insuficiencia Cardíaca (Video x2)', minutes: 40 },
+      { id: 'pl2', date: today, specialty: 'Pediatría', activity: 'Neumonía y Bronquiolitis', minutes: 50 }
+    ],
     scheduleCategories: [
-      { id: 'cat_hosp', name: 'Hospital', emoji: '🏥', color: 'coral' },
-      { id: 'cat_teoria', name: 'Teoría', emoji: '📚', color: 'cyan' },
-      { id: 'cat_banqueo', name: 'Banqueo', emoji: '🎯', color: 'mint' },
-      { id: 'cat_repaso', name: 'Repaso', emoji: '🧠', color: 'lilac' },
-      { id: 'cat_idioma', name: 'Idiomas', emoji: '🗣️', color: 'amber' },
-      { id: 'cat_tesis', name: 'Tesis', emoji: '📝', color: 'pink' }
+      { id: 'cat_hosp', name: 'Hospital / Clases', emoji: '🏥', color: 'coral', countsAsStudy: false },
+      { id: 'cat_teoria', name: 'Estudio Teoría', emoji: '📚', color: 'cyan', countsAsStudy: true },
+      { id: 'cat_banqueo', name: 'Banqueo / Errores', emoji: '🎯', color: 'mint', countsAsStudy: true },
+      { id: 'cat_repaso', name: 'Repaso', emoji: '🧠', color: 'lilac', countsAsStudy: true },
+      { id: 'cat_idioma', name: 'Idiomas', emoji: '🗣️', color: 'amber', countsAsStudy: false },
+      { id: 'cat_deporte', name: 'Deporte / Libre', emoji: '🏃', color: 'pink', countsAsStudy: false }
     ],
     scheduleBlocks: [
-      { id: 'b1', time: '08:00 - 12:00', title: 'Rotación hospitalaria · Pase de visita', categoryId: 'cat_hosp', done: true },
-      { id: 'b2', time: '14:30 - 16:30', title: 'Cardiología: Insuficiencia Cardíaca (Teoría)', categoryId: 'cat_teoria', done: false },
-      { id: 'b3', time: '17:00 - 18:00', title: '40 preguntas de Pediatría en plataforma', categoryId: 'cat_banqueo', done: false },
-      { id: 'b4', time: '19:30 - 20:30', title: 'Repaso de temas en rendimiento rojo', categoryId: 'cat_repaso', done: false }
+      { id: 'b1', day: 'Lunes', time: '08:00 - 13:00', hours: 5, title: 'Rotación Hospital / Clases', categoryId: 'cat_hosp', done: true },
+      { id: 'b2', day: 'Lunes', time: '16:00 - 18:00', hours: 2, title: 'Cardiología: Video + Resumen', categoryId: 'cat_teoria', done: false },
+      { id: 'b3', day: 'Martes', time: '08:00 - 13:00', hours: 5, title: 'Rotación Hospital / Clases', categoryId: 'cat_hosp', done: false },
+      { id: 'b4', day: 'Martes', time: '18:00 - 20:00', hours: 2, title: 'Banqueo + Cierre de errores', categoryId: 'cat_banqueo', done: false },
+      { id: 'b5', day: 'Miércoles', time: '08:00 - 13:00', hours: 5, title: 'Rotación Hospital / Clases', categoryId: 'cat_hosp', done: false },
+      { id: 'b6', day: 'Miércoles', time: '16:00 - 18:00', hours: 2, title: 'Pediatría: Teoría + Resumen', categoryId: 'cat_teoria', done: false },
+      { id: 'b7', day: 'Miércoles', time: '19:00 - 20:00', hours: 1, title: 'Actividad física / Deporte', categoryId: 'cat_deporte', done: false },
+      { id: 'b8', day: 'Jueves', time: '18:00 - 20:00', hours: 2, title: 'Repasos espaciados', categoryId: 'cat_repaso', done: false },
+      { id: 'b9', day: 'Viernes', time: '16:00 - 18:00', hours: 2, title: 'Estudio + Banqueo semanal', categoryId: 'cat_banqueo', done: false },
+      { id: 'b10', day: 'Sábado', time: '09:00 - 12:00', hours: 3, title: 'Simulacro / Bloque largo', categoryId: 'cat_teoria', done: false },
+      { id: 'b11', day: 'Domingo', time: '10:00 - 12:00', hours: 2, title: 'Revisión de errores y notas', categoryId: 'cat_repaso', done: false }
     ],
     activePlanId: 'plan_demo_1',
     plans: [
       {
         id: 'plan_demo_1',
-        name: 'Mi Plan de Estudio Médico',
+        name: 'Preinternado / EsSalud (Ejemplo)',
+        goalTitle: 'Examen EsSalud / Meta Principal',
         stage: 'preinternado',
         targetDate: nextMonth,
-        phases: ['Fase 1 · Bases', 'Fase 2 · Profundización', 'Fase 3 · Fijas', 'Fase 4 · Simulacros'],
-        activePhaseIndex: 0,
+        phases: [
+          { name: 'Fase 0 · Diagnóstico', desc: 'Ruta personal y organización de materiales' },
+          { name: 'Fase I · Codificación', desc: 'Video + Diapos, Resumen verificado, Banqueo y Cierre' },
+          { name: 'Fase II · Consolidación', desc: 'Segunda vuelta ágil: Esquemas y banqueo de errores' },
+          { name: 'Fase III · Recta Final', desc: 'Mapas conceptuales, maratón y temas en Nivel 1' }
+        ],
+        activePhaseIndex: 1,
+        checklistSteps: [...DEFAULT_CHECKLIST_STEPS],
+        driveLinks: {},
         simulacros: [
           { id: 'sim1', date: today, title: 'Simulacro Diagnóstico (Ejemplo)', score: 62, notes: 'Reforzar Neonatología y Endocrinología' }
         ],
         topics: [
           {
-            id: 't1', specialty: 'Cardiología', title: 'Insuficiencia Cardíaca', phaseIndex: 0,
-            priority: 'alta', rendimiento: 'verde', dominio: 'estrella',
-            videoDone: true, fijasDone: true, driveUrl: '', nextReview: today
+            id: 't1', specialty: 'Cardiología', title: 'Insuficiencia Cardíaca (IC)', phaseIndex: 1,
+            rentabilidad: 'alta', dominio: 'nivel2', vueltas: 1,
+            checklist: [true, true, true, false], nextReview: today
           },
           {
-            id: 't2', specialty: 'Cardiología', title: 'Síndrome Coronario Agudo', phaseIndex: 0,
-            priority: 'alta', rendimiento: 'amarillo', dominio: 'morado',
-            videoDone: true, fijasDone: false, driveUrl: '', nextReview: today
+            id: 't2', specialty: 'Cardiología', title: 'Síndrome Coronario Agudo (SICA)', phaseIndex: 1,
+            rentabilidad: 'alta', dominio: 'nivel1', vueltas: 1,
+            checklist: [true, true, true, true], nextReview: today
           },
           {
-            id: 't3', specialty: 'Pediatría', title: 'Neumonía y Bronquiolitis', phaseIndex: 0,
-            priority: 'alta', rendimiento: 'rojo', dominio: 'ninguno',
-            videoDone: false, fijasDone: false, driveUrl: '', nextReview: today
+            id: 't3', specialty: 'Pediatría', title: 'Leche y Lactancia Materna', phaseIndex: 1,
+            rentabilidad: 'alta', dominio: 'estrella', vueltas: 2,
+            checklist: [true, true, true, true], nextReview: ''
           },
           {
-            id: 't4', specialty: 'Gineco-Obstetricia', title: 'Trastornos Hipertensivos del Embarazo', phaseIndex: 0,
-            priority: 'media', rendimiento: 'amarillo', dominio: 'morado',
-            videoDone: true, fijasDone: false, driveUrl: '', nextReview: ''
+            id: 't4', specialty: 'Pediatría', title: 'Neumonía y Bronquiolitis', phaseIndex: 1,
+            rentabilidad: 'alta', dominio: 'ninguno', vueltas: 0,
+            checklist: [false, false, false, false], nextReview: today
           },
           {
-            id: 't5', specialty: 'Cirugía General', title: 'Abdomen Agudo y Apendicitis', phaseIndex: 1,
-            priority: 'alta', rendimiento: 'verde', dominio: 'morado',
-            videoDone: true, fijasDone: true, driveUrl: '', nextReview: ''
+            id: 't5', specialty: 'Gineco-Obstetricia', title: 'Trastornos Hipertensivos del Embarazo', phaseIndex: 1,
+            rentabilidad: 'media', dominio: 'nivel1', vueltas: 1,
+            checklist: [true, true, false, false], nextReview: ''
           }
         ]
       }
@@ -461,15 +492,17 @@ export function createDemoState() {
       {
         id: 'qn1',
         specialty: 'Cardiología',
-        front: '¿Cuál es el fármaco que reduce mortalidad en IC con FEVI reducida?',
-        back: 'IECA/ARNI, Betabloqueantes (carvedilol, bisoprolol, metoprolol), Espironolactona e iSGLT2.',
+        front: 'Fármacos que disminuyen la mortalidad en IC con FEVI reducida',
+        back: 'IECA/ARNI + Betabloqueadores (carvedilol, bisoprolol, metoprolol succinato) + Espironolactona + iSGLT2.',
+        status: 'repasar',
         createdAt: today
       },
       {
         id: 'qn2',
         specialty: 'Pediatría',
-        front: 'Antídoto ante intoxicación por sulfato de magnesio en obstetricia',
-        back: 'Gluconato de calcio al 10% (1g / 10 mL EV lento).',
+        front: 'Plan C de hidratación en deshidratación grave (niño > 1 año)',
+        back: '100 mL/kg de Lactato de Ringer o NaCl 0.9%: 30 mL/kg en 30 min, luego 70 mL/kg en 2 horas y media.',
+        status: 'dominada',
         createdAt: today
       }
     ],
@@ -512,7 +545,8 @@ export function createDemoState() {
         ]
       }
     ],
-    pocketTables: DEFAULT_POCKET_TABLES
+    pocketTables: DEFAULT_POCKET_TABLES,
+    customScores: []
   };
 }
 
@@ -521,19 +555,23 @@ export function createEmptyUserState() {
   const planId = 'plan_' + Date.now();
   return {
     ...demo,
+    pomodoroLogs: [],
     scheduleBlocks: [],
     plans: [
       {
         ...demo.plans[0],
         id: planId,
         name: 'Mi Plan Principal',
+        goalTitle: 'Mi Meta Principal',
         topics: [],
-        simulacros: []
+        simulacros: [],
+        driveLinks: {}
       }
     ],
     activePlanId: planId,
     quickNotes: [],
     summaries: [],
-    patients: []
+    patients: [],
+    customScores: []
   };
 }
