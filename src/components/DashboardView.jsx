@@ -158,8 +158,47 @@ export default function DashboardView() {
 
   const displayName = isDemo ? 'Doctora (Demo)' : authUser?.displayName || 'Doctora';
 
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const overdueTopics = (activePlan?.topics || []).filter(
+    (t) => t.nextReview && t.nextReview <= todayIso && t.dominio !== 'estrella'
+  );
+  const rescheduleOverdue = () => {
+    const plus2 = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+    updateState((prev) => ({
+      ...prev,
+      plans: prev.plans.map((p) =>
+        p.id === activePlan.id
+          ? {
+              ...p,
+              topics: (p.topics || []).map((t) =>
+                t.nextReview && t.nextReview <= todayIso && t.dominio !== 'estrella'
+                  ? { ...t, nextReview: plus2 }
+                  : t
+              )
+            }
+          : p
+      )
+    }));
+    showToast(`${overdueTopics.length} repaso(s) reprogramados sin culpa (+2 días)`);
+  };
+
   return (
     <div className="space-y-6">
+      {overdueTopics.length > 0 && (
+        <div className="p-3.5 rounded-2xl bg-amber-100/90 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-400/35 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs font-semibold text-amber-900 dark:text-amber-200">
+            ⏰ Tienes <strong>{overdueTopics.length} repaso{overdueTopics.length > 1 ? 's' : ''}</strong> pendiente{overdueTopics.length > 1 ? 's' : ''} para hoy o atrasado{overdueTopics.length > 1 ? 's' : ''}.
+          </div>
+          <div className="flex items-center gap-2">
+            <button onClick={() => setActiveTab('planner')} className="px-3 py-1.5 rounded-xl bg-white dark:bg-plum text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-400/35 text-xs font-bold">
+              Ver temas
+            </button>
+            <button onClick={rescheduleOverdue} className="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold">
+              Reprogramar sin culpa (+2d)
+            </button>
+          </div>
+        </div>
+      )}
       {/* Header + Quick Action Buttons */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>

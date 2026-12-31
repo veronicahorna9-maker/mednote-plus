@@ -19,7 +19,8 @@ export function AppProvider({ children }) {
   const [authUser, setAuthUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [isDemo, setIsDemo] = useState(false);
-  const [state, setState] = useState(() => createDemoState());
+  const [state, setState] = useState(() => createEmptyUserState());
+  const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem(THEME_KEY);
     return saved ? saved === 'dark' : true;
@@ -67,14 +68,23 @@ export function AppProvider({ children }) {
           skipNextSaveRef.current = true;
           if (snap.exists() && snap.data().payload) {
             const parsed = JSON.parse(snap.data().payload);
-            setState({ ...createEmptyUserState(), ...parsed });
+            const merged = { ...createEmptyUserState(), ...parsed };
+            // Si una cuenta antigua nunca completó el asistente, mostrarlo
+            if (parsed.onboardingCompleted === undefined) {
+              merged.onboardingCompleted = false;
+            }
+            setState(merged);
           } else {
             const fresh = createEmptyUserState();
             setState(fresh);
             await setDoc(ref, { payload: JSON.stringify(fresh), updatedAt: new Date().toISOString() });
           }
+          setSyncStatus('saved');
         } catch (err) {
           console.error('Error cargando Firestore:', err);
+          skipNextSaveRef.current = true;
+          setState(createEmptyUserState());
+          setSyncStatus('offline');
           showToast('Modo offline activo · Se sincronizará al volver la señal', 'warn');
         }
       }
@@ -116,7 +126,7 @@ export function AppProvider({ children }) {
     const saved = localStorage.getItem(DEMO_STORAGE_KEY);
     if (saved) {
       try {
-        setState({ ...createDemoState(), ...JSON.parse(saved) });
+        setState({ ...createDemoState(), ...JSON.parse(saved), onboardingCompleted: true });
       } catch {
         setState(createDemoState());
       }
@@ -124,6 +134,7 @@ export function AppProvider({ children }) {
       setState(createDemoState());
     }
     setIsDemo(true);
+    setOnboardingOpen(false);
     setActiveTab('dashboard');
     showToast('Modo Demo activo · Los cambios se guardan solo en este navegador');
   };
@@ -135,6 +146,65 @@ export function AppProvider({ children }) {
     showToast('Datos de ejemplo restaurados');
   };
 
+  const resetUserAccount = () => {
+    const fresh = createEmptyUserState();
+    setState(fresh);
+    setOnboardingOpen(true);
+    setActiveTab('dashboard');
+    showToast('Cuenta restablecida en blanco · Configura tu nuevo perfil');
+  };
+
+  const completeOnboarding = ({
+    stageId,
+    defaultPhases,
+    planName,
+    goalTitle,
+    targetDate,
+    weeklyGoalHours,
+    checklistSteps,
+    bankName,
+    bankUrl,
+    resetToBlank
+  }) => {
+    setState((prev) => {
+      const base = resetToBlank ? createEmptyUserState() : prev;
+      const normalizedPhases = (defaultPhases || []).map((name) =>
+        typeof name === 'string'
+          ? { name, desc: 'Etapa editable de tu plan' }
+          : { name: name.name || 'Fase', desc: name.desc || '' }
+      );
+      const targetPlanId = base.activePlanId || base.plans[0]?.id || 'plan_' + Date.now();
+      const updatedPlans = (base.plans || []).map((pl) =>
+        pl.id === targetPlanId
+          ? {
+              ...pl,
+              name: planName,
+              stage: stageId,
+              goalTitle,
+              targetDate,
+              phases: normalizedPhases.length ? normalizedPhases : pl.phases,
+              activePhaseIndex: 0,
+              checklistSteps: Array.isArray(checklistSteps) && checklistSteps.length ? checklistSteps : pl.checklistSteps
+            }
+          : pl
+      );
+      return {
+        ...base,
+        onboardingCompleted: true,
+        profileStage: stageId,
+        weeklyGoalHours: Number(weeklyGoalHours) || 15,
+        plans: updatedPlans,
+        settings: {
+          ...base.settings,
+          bankName,
+          bankUrl
+        }
+      };
+    });
+    setOnboardingOpen(false);
+    showToast('¡Perfil y meta guardados! Tu MedNote+ está listo');
+  };
+
   const logout = async () => {
     if (isDemo) {
       setIsDemo(false);
@@ -142,6 +212,7 @@ export function AppProvider({ children }) {
     }
     await signOut(auth);
     setAuthUser(null);
+    setOnboardingOpen(false);
     setActiveTab('dashboard');
   };
 
@@ -169,6 +240,10 @@ export function AppProvider({ children }) {
         isDemo,
         enterDemoMode,
         resetDemoData,
+        resetUserAccount,
+        onboardingOpen,
+        setOnboardingOpen,
+        completeOnboarding,
         logout,
         state,
         updateState,

@@ -520,29 +520,68 @@ export function createDemoState() {
       {
         id: 'pat_demo_1',
         initials: 'J. M. P.',
-        age: '58a',
-        bed: 'Cama 402 · Med. Interna',
-        templateId: 'tpl_med_interna',
-        createdAt: today,
-        fields: {
-          motivo: 'Disnea a medianos esfuerzos y edema de MMII de 6 días.',
-          relato: 'Paciente varón con antecedente de HTA que refiere ortopnea y aumento de volumen en tobillos.',
-          antecedentes: 'HTA en tratamiento irregular con losartán. Niega RAM.',
-          examen: 'PA 148/92, FC 96, FR 22, SatO2 94%. Crépitos bibasales, edema ++/+++.',
-          problemas: '1. Insuficiencia cardíaca congestiva descompensada\n2. HTA no controlada',
-          plan: 'Furosemida 40 mg EV c/12h, balance hídrico estricto, Rx tórax, pro-BNP, electrolitos.'
+        age: '58',
+        sex: 'M',
+        weight: '72',
+        height: '168',
+        bed: 'Cama 402',
+        specialty: 'Medicina Interna',
+        status: 'Hospitalizado',
+        admissionDate: today,
+        vitals: { paSys: '148', paDia: '92', fc: '96', fr: '22', temp: '36.7', satO2: '94', fio2: '21%' },
+        hc: {
+          motivo: 'Disnea a medianos esfuerzos y edema de miembros inferiores.',
+          tiempoEnfermedad: '6 días · Inicio insidioso · Curso progresivo',
+          relato: 'Paciente varón con antecedente de HTA en tratamiento irregular que refiere ortopnea (2 almohadas), disnea paroxística nocturna y edema progresivo en tobillos.',
+          funcionesBiologicas: 'Apetito: disminuido · Sed: conservada · Sueño: interrumpido por ortopnea · Orina: disminuida en volumen · Deposiciones: normales',
+          antecedentes: 'HTA diagnosticada hace 8 años (losartán 50 mg irregular). Niega DM2. No cirugías previas.',
+          ram: 'Niega RAM',
+          planTrabajo: 'Hemograma, perfil renal, electrolitos, pro-BNP, EKG de 12 derivaciones, Rx de tórax, ecocardiograma.',
+          terapeutica: '1. Dieta hiposódica + restricción hídrica 1.2 L/día\n2. Control de FV + Balance Hídrico estricto\n3. Furosemida 40 mg EV c/12h\n4. Enalapril 10 mg VO c/12h'
         },
-        soap: {
-          s: 'Refiere mejoría parcial de la disnea tras diurético.',
-          o: 'PA 132/80, FC 84, diuresis 1800 mL en 24h. Menos crépitos.',
-          a: 'ICC en compensación progresiva.',
-          p: 'Continuar furosemida, controlar K+ y creatinina mañana.'
+        exam: {
+          general: 'AREG, despierto, orientado (LOTEP), leve taquipnea en decúbito.',
+          torax: 'Crépitos bibasales en 1/3 inferior de ambos campos pulmonares.',
+          cardio: 'Ruidos cardíacos rítmicos, taquicárdicos, ingurgitación yugular (+).',
+          osteo: 'Edema bilateral de miembros inferiores ++/+++ con fóvea hasta rodillas.'
         },
-        bh: { ingresos: 1400, egresos: 2100 },
+        problems: [
+          { id: 'pr1', text: 'Síndrome edematoso y disnea progresiva', resolved: false },
+          { id: 'pr2', text: 'Hipertensión arterial no controlada', resolved: false }
+        ],
+        diagnoses: [
+          { id: 'dx1', type: 'Principal / Etiológico', text: 'Insuficiencia cardíaca congestiva descompensada NYHA III' },
+          { id: 'dx2', type: 'Comorbilidad', text: 'Hipertensión arterial esencial' }
+        ],
+        labs: [
+          { id: 'lab1', date: today, title: 'Bioquímica y Electrolitos', text: 'Hb 12.8 g/dL · Cr 1.1 mg/dL · Na+ 136 mEq/L · K+ 3.8 mEq/L · pro-BNP 2,450 pg/mL ⚠️' }
+        ],
+        soaps: [
+          {
+            id: 'soap1',
+            date: today + ' · 08:00',
+            s: 'Refiere mejoría parcial de la disnea tras primeras dosis de diurético.',
+            o: 'PA 132/82, FC 84, SatO2 96% AA. Menos crépitos bibasales.',
+            a: 'IC descompensada con respuesta favorable a descongestión.',
+            p: 'Continuar furosemida EV, vigilar K+ y creatinina, balance negativo objetivo.'
+          }
+        ],
+        bh: { vo: 600, ev: 500, otrosIn: 0, diuresis: 1700, horas: 24, otrosOut: 0, piManual: '' },
         tasks: [
-          { id: 'ptk1', text: 'Revisar control de electrolitos (K+ y Na+) 4:00 pm', done: false },
-          { id: 'ptk2', text: 'Solicitar ecocardiograma transtorácico', done: true }
-        ]
+          { id: 'tk1', text: 'Revisar electrolitos y creatinina de control', done: false },
+          { id: 'tk2', text: 'Confirmar fecha de ecocardiograma', done: true }
+        ],
+        epicrisis: {
+          dxIngreso: 'Insuficiencia cardíaca descompensada',
+          dxEgreso: '',
+          resumenEvolucion: '',
+          procedimientos: '',
+          condicionAlta: 'Mejorado',
+          indicacionesAlta: '',
+          signosAlarma: 'Disnea en reposo, aumento rápido de peso o edema progresivo: acudir a Emergencia.',
+          control: ''
+        },
+        aiAnalysis: ''
       }
     ],
     pocketTables: DEFAULT_POCKET_TABLES,
@@ -555,6 +594,7 @@ export function createEmptyUserState() {
   const planId = 'plan_' + Date.now();
   return {
     ...demo,
+    onboardingCompleted: false,
     pomodoroLogs: [],
     scheduleBlocks: [],
     plans: [

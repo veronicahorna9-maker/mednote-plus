@@ -5,13 +5,15 @@ import Layout from './components/Layout';
 import DashboardView from './components/DashboardView';
 import PlannerView from './components/PlannerView';
 import ScheduleView from './components/ScheduleView';
-import PdfPreviewView from './components/PdfPreviewView';
+import SimulacrosView from './components/SimulacrosView';
+import PdfLibraryView from './components/PdfLibraryView';
 import QuickNotesView from './components/QuickNotesView';
 import MedNoteView from './components/MedNoteView';
 import PocketGuardView from './components/PocketGuardView';
 import SettingsView from './components/SettingsView';
 import QuickNoteModal from './components/QuickNoteModal';
 import GlobalSearchModal from './components/GlobalSearchModal';
+import OnboardingModal from './components/OnboardingModal';
 
 function MainRouter() {
   const { authUser, authLoading, isDemo, activeTab } = useApp();
@@ -33,13 +35,15 @@ function MainRouter() {
       {activeTab === 'dashboard' && <DashboardView />}
       {activeTab === 'planner' && <PlannerView />}
       {activeTab === 'schedule' && <ScheduleView />}
-      {activeTab === 'pdf' && <PdfPreviewView />}
+      {activeTab === 'simulacros' && <SimulacrosView />}
+      {activeTab === 'pdf' && <PdfLibraryView />}
       {activeTab === 'notes' && <QuickNotesView />}
       {activeTab === 'mednote' && <MedNoteView />}
       {activeTab === 'pocket' && <PocketGuardView />}
       {activeTab === 'settings' && <SettingsView />}
       <QuickNoteModal />
       <GlobalSearchModal />
+      <OnboardingModal />
     </Layout>
   );
 }
